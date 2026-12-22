@@ -14,3 +14,23 @@
 .moto[data-brand="Gilera"]{border-top-color:var(--brand);border-top-width:2px}
 .moto[data-brand="Kymco"]{border-top-color:#48aa7f;border-top-width:2px}
 .chips button[data-brand="Mondial"][aria-pressed="true"]{background:var(--mondial-chip);border-color:var(--mondial);color:#fff}
+
+/* Portada: las mismas fotos del catálogo, con un encuadre fijo y transición horizontal. */
+.hero-carousel-stage{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:5/3}
+.hero-carousel-stage img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;display:block}
+.hero-slide-in{animation:hero-in .48s cubic-bezier(.25,.65,.35,1) both;z-index:1}
+.hero-slide-out{animation:hero-out .48s cubic-bezier(.25,.65,.35,1) both}
+.hero-carousel-stage[data-direction=back]{--hero-enter:-100%;--hero-exit:100%}
+.hero-carousel-stage[data-direction=forward]{--hero-enter:100%;--hero-exit:-100%}
+@keyframes hero-in{from{transform:translateX(var(--hero-enter,100%));opacity:.35}to{transform:translateX(0);opacity:1}}
+@keyframes hero-out{from{transform:translateX(0);opacity:1}to{transform:translateX(var(--hero-exit,-100%));opacity:.35}}
+#hero-carousel figcaption{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;min-height:54px;letter-spacing:.1em}
+#hero-model{flex:1;min-width:0;text-wrap:balance}
+.hero-controls{display:flex;align-items:center;gap:5px;flex:none}
+.hero-controls[hidden]{display:none}
+.hero-controls button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:8px;border:1px solid #765458;background:#271f22;color:var(--text);font-size:1.35rem;line-height:1;cursor:pointer}
+.hero-controls button:hover{border-color:var(--accent);color:var(--accent)}
+.hero-controls [data-hero=pause]{font-size:1rem}
+.hero-position{font-size:.75rem;font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--muted);min-width:3em}
+@media(max-width:500px){#hero-carousel figcaption{flex-direction:column;gap:3px;padding:8px 0;min-height:84px}#hero-model{min-height:2.5em;display:grid;place-items:center;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.hero-slide-in,.hero-slide-out{animation:none}}
