@@ -1,26 +1,27 @@
 'use strict';
 // Cuarta columna: disponibilidad en la lista de precios (true = SI, false = NO).
 const catalogo = [
- ["Gilera","Naviglio 300","hero.webp",true],
- ["Kymco","MiCare 125","micare.webp",true],
- ["Mondial","Dax 70","dax.webp",true],
+ ["Gilera","Naviglio 300 2027","hero.webp",true],
+ ["Kymco","MiCare 125 2026","micare.webp",true],
+ ["Mondial","Dax 70 2026","dax.webp",true],
  ["Gilera","Smash VS 2026","vs.webp",true],
  ["Gilera","Smash VS 2027","smash-vs-2027.webp",true],
  ["Gilera","Smash Full 2024","smash-2024.webp",true],
  ["Gilera","Smash Full 2026","smash-2026.webp",true],
- ["Gilera","Smash R Full","smash-r-full.webp",true],
- ["Gilera","Smash R Tuning","tuning.webp",true],
- ["Gilera","Sahel 150","sahel-150.webp",true],
- ["Gilera","SMX 200 Adventure","smx-200-adventure.webp",true],
- ["Gilera","SMX 250 Adventure","smx-250-adventure.webp",true],
- ["Gilera","VC 150","vc-150.webp",true],
- ["Gilera","VC 200 New","vc-200-new.webp",false],
- ["Gilera","AC4 250 FI","ac4-250-fi.webp",false],
- ["Kymco","Agility 125","agility-125-sin-fondo.webp",true],
- ["Mondial","LD 110 Max AD","ld-110-max-ad.webp",true],
- ["Mondial","New RD 150 RT","rd.webp",true],
- ["Mondial","TD 150","td-150.webp",true],
- ["Mondial","TD 250","td-250.webp",true]
+ ["Gilera","Smash R Full 2027","smash-r-full.webp",true],
+ ["Gilera","Smash R Tuning 2026","tuning.webp",true],
+ ["Gilera","Smash X 125 2027","smash-x125-gray.png",false],
+ ["Gilera","Sahel 150 2027","sahel-150.webp",true],
+ ["Gilera","SMX 200 Adventure 2027","smx-200-adventure.webp",false],
+ ["Gilera","SMX 250 Adventure 2026","smx-250-adventure.webp",true],
+ ["Gilera","VC 150 2027","vc-150.webp",true],
+ ["Gilera","VC 200 New 2027","vc-200-new.webp",false],
+ ["Gilera","AC4 250 FI 2027","ac4-250-fi.webp",false],
+ ["Kymco","Agility 125 2026","agility-125-sin-fondo.webp",true],
+ ["Mondial","LD 110 Max AD 2026","ld-110-max-ad.webp",true],
+ ["Mondial","New RD 150 RT 2026","rd.webp",true],
+ ["Mondial","TD 150 2026","td-150.webp",true],
+ ["Mondial","TD 250 2026","td-250.webp",true]
 ];
 const list=document.querySelector('#motos');
 const q=document.querySelector('#buscar');
@@ -52,7 +53,9 @@ function render(){
     link.href='https://wa.me/5492617234467?text='+encodeURIComponent('Hola, les escribo desde la web de Área Motos. Quería consultar por la '+b+' '+n+'.');
     link.target='_blank';link.rel='noopener';
     link.setAttribute('aria-label','Consultar por WhatsApp: '+b+' '+n);
-    body.append(make('p','eyebrow',b),make('h3',null,n));
+    const year=n.match(/ (20\d{2})$/);
+    body.append(make('p','eyebrow',b),make('h3',null,year?n.slice(0,-5):n));
+    if(year)body.append(make('p','model-year','Año modelo '+year[1]));
     if(available===false)body.append(make('p','stock-badge','Sin stock'));
     body.append(link);
     card.append(body);
