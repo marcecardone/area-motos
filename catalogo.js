@@ -1,28 +1,4 @@
 'use strict';
-// Cuarta columna: disponibilidad en la lista de precios (true = SI, false = NO).
-const catalogo = [
- ["Gilera","Naviglio 300 2027","hero.webp",true],
- ["Kymco","MiCare 125 2026","micare.webp",true],
- ["Mondial","Dax 70 2026","dax.webp",true],
- ["Gilera","Smash VS 2026","vs.webp",true],
- ["Gilera","Smash VS 2027","smash-vs-2027.webp",true],
- ["Gilera","Smash Full 2024","smash-2024.webp",true],
- ["Gilera","Smash Full 2026","smash-2026.webp",true],
- ["Gilera","Smash R Full 2027","smash-r-full.webp",true],
- ["Gilera","Smash R Tuning 2026","tuning.webp",true],
- ["Gilera","Smash X 125 2027","smash-x125-original.webp",false],
- ["Gilera","Sahel 150 2027","sahel-150.webp",true],
- ["Gilera","SMX 200 Adventure 2027","smx-200-adventure.webp",false],
- ["Gilera","SMX 250 Adventure 2026","smx-250-adventure.webp",true],
- ["Gilera","VC 150 2027","vc-150.webp",true],
- ["Gilera","VC 200 New 2027","vc-200-new.webp",false],
- ["Gilera","AC4 250 FI 2027","ac4-250-fi.webp",false],
- ["Kymco","Agility 125 2026","agility-125-sin-fondo.webp",true],
- ["Mondial","LD 110 Max AD 2026","ld-110-max-ad.webp",true],
- ["Mondial","New RD 150 RT 2026","rd.webp",true],
- ["Mondial","TD 150 2026","td-150.webp",true],
- ["Mondial","TD 250 2026","td-250.webp",true]
-];
 const list=document.querySelector('#motos');
 const q=document.querySelector('#buscar');
 const counter=document.querySelector('#conteo');
@@ -39,14 +15,16 @@ function render(){
     const card=make('article','moto');
     card.dataset.brand=b;
     if(available===false)card.dataset.stock='unavailable';
+    const photoLink=make('a','moto-photo-link');
+    photoLink.href=modelUrl(b,n);photoLink.setAttribute('aria-label','Ver ficha y fotos de '+b+' '+n);
     if(f){
       const img=make('img','moto-img');
       img.src='./assets/'+f; img.alt=b+' '+n; img.loading='lazy'; img.decoding='async'; img.width=640;img.height=400;
       img.addEventListener('error',()=>img.replaceWith(make('div','moto-noimg','Consultá por fotos')),{once:true});
-      card.append(img);
+      photoLink.append(img);card.append(photoLink);
     }else{
       const space=make('div','moto-noimg','Consultá por fotos');
-      card.append(space);
+      photoLink.append(space);card.append(photoLink);
     }
     const body=make('div','moto-data');
     const link=make('a','btn outline','Consultar por WhatsApp');
@@ -54,10 +32,12 @@ function render(){
     link.target='_blank';link.rel='noopener';
     link.setAttribute('aria-label','Consultar por WhatsApp: '+b+' '+n);
     const year=n.match(/ (20\d{2})$/);
-    body.append(make('p','eyebrow',b),make('h3',null,year?n.slice(0,-5):n));
+    const heading=make('h3');const titleLink=make('a','moto-title-link',year?n.slice(0,-5):n);titleLink.href=modelUrl(b,n);heading.append(titleLink);
+    body.append(make('p','eyebrow',b),heading);
     if(year)body.append(make('p','model-year','Año modelo '+year[1]));
     if(available===false)body.append(make('p','stock-badge','Sin stock'));
-    body.append(link);
+    const ficha=make('a','btn moto-details-btn','Ver ficha y fotos');ficha.href=modelUrl(b,n);ficha.setAttribute('aria-label','Ver ficha y fotos de '+b+' '+n);
+    const actions=make('div','moto-actions');actions.append(ficha,link);body.append(actions);
     card.append(body);
     list.append(card);
   }
