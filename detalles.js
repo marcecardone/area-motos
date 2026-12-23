@@ -3033,7 +3033,7 @@ const detalles = {
     "summary": "Moto urbana de 110 cc y transmisión semiautomática, con llantas de aleación, freno delantero de disco y baúl bajo asiento.",
     "category": "Cub",
     "source": "https://mondial.com.ar/modelos/ld-110-max-ad/",
-    "sourceNote": "Las unidades disponibles en Área Motos no cuentan con puerto USB, a diferencia de la ficha vigente del fabricante.",
+    "sourceNote": "Características técnicas de referencia del fabricante, ajustadas al equipamiento de las unidades disponibles en Área Motos.",
     "key": [
       [
         "Cilindrada",
@@ -3120,10 +3120,6 @@ const detalles = {
         ]
       ],
       "Equipamiento": [
-        [
-          "Puerto USB",
-          "No"
-        ],
         [
           "Almacenamiento",
           "Baúl bajo asiento"
