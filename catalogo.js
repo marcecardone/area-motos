@@ -1,25 +1,26 @@
 'use strict';
+// Cuarta columna: disponibilidad en la lista de precios (true = SI, false = NO).
 const catalogo = [
- ["Gilera","Naviglio 300","hero.webp"],
- ["Kymco","MiCare 125","micare.webp"],
- ["Mondial","Dax 70","dax.webp"],
- ["Gilera","Smash VS 2026","vs.webp"],
- ["Gilera","Smash VS 2027","smash-vs-2027.webp"],
- ["Gilera","Smash Full 2024","smash-2024.webp"],
- ["Gilera","Smash Full 2026","smash-2026.webp"],
- ["Gilera","Smash R Full","smash-r-full.webp"],
- ["Gilera","Smash R Tuning","tuning.webp"],
- ["Gilera","Sahel 150","sahel-150.webp"],
- ["Gilera","SMX 200 Adventure","smx-200-adventure.webp"],
- ["Gilera","SMX 250 Adventure","smx-250-adventure.webp"],
- ["Gilera","VC 150","vc-150.webp"],
- ["Gilera","VC 200 New","vc-200-new.webp"],
- ["Gilera","AC4 250 FI","ac4-250-fi.webp"],
- ["Kymco","Agility 125","agility-125-sin-fondo.webp"],
- ["Mondial","LD 110 Max AD","ld-110-max-ad.webp"],
- ["Mondial","New RD 150 RT","rd.webp"],
- ["Mondial","TD 150","td-150.webp"],
- ["Mondial","TD 250","td-250.webp"]
+ ["Gilera","Naviglio 300","hero.webp",true],
+ ["Kymco","MiCare 125","micare.webp",true],
+ ["Mondial","Dax 70","dax.webp",true],
+ ["Gilera","Smash VS 2026","vs.webp",true],
+ ["Gilera","Smash VS 2027","smash-vs-2027.webp",true],
+ ["Gilera","Smash Full 2024","smash-2024.webp",true],
+ ["Gilera","Smash Full 2026","smash-2026.webp",true],
+ ["Gilera","Smash R Full","smash-r-full.webp",true],
+ ["Gilera","Smash R Tuning","tuning.webp",true],
+ ["Gilera","Sahel 150","sahel-150.webp",true],
+ ["Gilera","SMX 200 Adventure","smx-200-adventure.webp",true],
+ ["Gilera","SMX 250 Adventure","smx-250-adventure.webp",true],
+ ["Gilera","VC 150","vc-150.webp",true],
+ ["Gilera","VC 200 New","vc-200-new.webp",false],
+ ["Gilera","AC4 250 FI","ac4-250-fi.webp",false],
+ ["Kymco","Agility 125","agility-125-sin-fondo.webp",true],
+ ["Mondial","LD 110 Max AD","ld-110-max-ad.webp",true],
+ ["Mondial","New RD 150 RT","rd.webp",true],
+ ["Mondial","TD 150","td-150.webp",true],
+ ["Mondial","TD 250","td-250.webp",true]
 ];
 const list=document.querySelector('#motos');
 const q=document.querySelector('#buscar');
@@ -33,9 +34,10 @@ function render(){
   counter.textContent=rows.length===1?'1 modelo':rows.length+' modelos';
   list.replaceChildren();
   if(!rows.length){list.append(make('p','empty','No encontramos ese modelo. Probá otra búsqueda o elegí Todas.'));return;}
-  for(const [b,n,f] of rows){
+  for(const [b,n,f,available] of rows){
     const card=make('article','moto');
     card.dataset.brand=b;
+    if(available===false)card.dataset.stock='unavailable';
     if(f){
       const img=make('img','moto-img');
       img.src='./assets/'+f; img.alt=b+' '+n; img.loading='lazy'; img.decoding='async'; img.width=640;img.height=400;
@@ -50,7 +52,9 @@ function render(){
     link.href='https://wa.me/5492617234467?text='+encodeURIComponent('Hola, les escribo desde la web de Área Motos. Quería consultar por la '+b+' '+n+'.');
     link.target='_blank';link.rel='noopener';
     link.setAttribute('aria-label','Consultar por WhatsApp: '+b+' '+n);
-    body.append(make('p','eyebrow',b),make('h3',null,n),link);
+    body.append(make('p','eyebrow',b),make('h3',null,n));
+    if(available===false)body.append(make('p','stock-badge','Sin stock'));
+    body.append(link);
     card.append(body);
     list.append(card);
   }
@@ -92,8 +96,9 @@ render();
     return imageCache.get(index);
   }
   function showLabel(){
-    const [brand,name]=slides[current];
+    const [brand,name,,available]=slides[current];
     caption.textContent=(brand+' · '+name).toLocaleUpperCase('es-AR');
+    if(available===false)caption.append(make('span','stock-badge hero-stock','Sin stock'));
     position.textContent=(current+1)+' / '+slides.length;
   }
   function syncPause(){
