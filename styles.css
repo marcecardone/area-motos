@@ -34,3 +34,8 @@
 .hero-position{font-size:.75rem;font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--muted);min-width:3em}
 @media(max-width:500px){#hero-carousel figcaption{flex-direction:column;gap:3px;padding:8px 0;min-height:84px}#hero-model{min-height:2.5em;display:grid;place-items:center;font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.hero-slide-in,.hero-slide-out{animation:none}}
+
+/* Disponibilidad: mantener la consulta y la foto aun cuando no haya stock. */
+.stock-badge{display:inline-flex;align-items:center;gap:.4em;max-width:100%;padding:4px 9px;margin:0 0 12px;border:1px solid #a87338;border-radius:6px;background:#493222;color:#ffcf91;font-weight:750;font-size:.8rem;line-height:1.4;letter-spacing:0;text-transform:none}
+.stock-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffbc66;flex:none}
+.hero-stock{margin:5px 0 0;display:table;margin-inline:auto}.hero-stock:before{display:inline-block;margin-right:6px;vertical-align:1px}
