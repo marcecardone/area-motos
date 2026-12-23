@@ -56,7 +56,7 @@ render();
   const position=hero.querySelector('.hero-position');
   const toggle=hero.querySelector('[data-hero="pause"]');
   const slides=catalogo.filter(([, , photo])=>Boolean(photo));
-  if(slides.length<2) return;
+  if(!slides.length) return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let current=Math.max(0,slides.findIndex(([, , f])=>stage.querySelector('img').getAttribute('src')==='./assets/'+f));
   let paused=reduced.matches, timer=null, busy=false;
@@ -78,10 +78,17 @@ render();
     }
     return imageCache.get(index);
   }
+  function photoLink(brand,name,image){
+    const a=make("a","hero-photo-link");
+    a.href=modelUrl(brand,name);a.setAttribute("aria-label","Ver ficha y fotos de "+brand+" "+name);
+    a.append(image);return a;
+  }
   function showLabel(){
     const [brand,name,,available]=slides[current];
+    caption.href=modelUrl(brand,name);
     caption.textContent=(brand+' · '+name).toLocaleUpperCase('es-AR');
     if(available===false)caption.append(make('span','stock-badge hero-stock','Sin stock'));
+    caption.append(make('span','hero-detail-hint','Ver ficha técnica y fotos →'));
     position.textContent=(current+1)+' / '+slides.length;
   }
   function syncPause(){
@@ -90,7 +97,7 @@ render();
     toggle.firstElementChild.textContent=paused?'▶':'Ⅱ';
   }
   function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
-  function schedule(){stop();if(!paused&&!document.hidden)timer=setInterval(()=>navigate(1),5000);}
+  function schedule(){stop();if(slides.length>1&&!paused&&!document.hidden&&!hero.querySelector(':focus-visible'))timer=setInterval(()=>navigate(1),5000);}
   function preload(){loadSlide((current+1)%slides.length).catch(()=>{});}
   async function navigate(direction){
     if(busy)return;busy=true;
@@ -102,13 +109,14 @@ render();
         try{loaded=await loadSlide(target);break;}catch{}
       }
       if(!loaded)return;
-      const oldImage=stage.querySelector('img');
-      const incoming=loaded.cloneNode();
+      const oldImage=stage.querySelector('.hero-photo-link');
+      const [brand,name]=slides[target];
+      const incoming=photoLink(brand,name,loaded.cloneNode());
       current=target;showLabel();
       if(reduced.matches){stage.replaceChildren(incoming);}
       else{
         stage.dataset.direction=direction<0?'back':'forward';
-        oldImage.setAttribute('aria-hidden','true');
+        oldImage.setAttribute('aria-hidden','true');oldImage.tabIndex=-1;
         oldImage.classList.add('hero-slide-out');
         incoming.classList.add('hero-slide-in');
         stage.append(incoming);
@@ -123,6 +131,11 @@ render();
   hero.querySelector('[data-hero="next"]').addEventListener('click',()=>{navigate(1);schedule();});
   toggle.addEventListener('click',()=>{paused=!paused;syncPause();schedule();});
   document.addEventListener('visibilitychange',schedule);
+  hero.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))stop();});
+  hero.addEventListener('focusout',()=>setTimeout(schedule,0));
   reduced.addEventListener('change',e=>{if(e.matches){paused=true;syncPause();schedule();}});
-  controls.hidden=false;showLabel();syncPause();preload();schedule();
+  const first=slides[current];const initialImage=stage.querySelector('img');
+  if(initialImage.getAttribute('src')!=='./assets/'+first[2]){initialImage.src='./assets/'+first[2];initialImage.alt=first[0]+' '+first[1]+', vista lateral';}
+  stage.replaceChildren(photoLink(first[0],first[1],initialImage));
+  controls.hidden=slides.length<2;showLabel();syncPause();preload();schedule();
 })();

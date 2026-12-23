@@ -1,4 +1,4 @@
-/* Fotografías y especificaciones de fichas oficiales. Referencias técnicas por versión. */
+/* Fichas técnicas y fotografías de referencia. */
 const detalles = {
   "gilera-naviglio-300-2027": {
     "brand": "Gilera",
@@ -224,6 +224,26 @@ const detalles = {
         "url": "./assets/details/gilera-naviglio-300-2027-4.webp",
         "label": "Óptica frontal",
         "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/07/14-768x768.png"
+      },
+      {
+        "label": "Disco delantero con ABS",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/07/01_6-768x512.jpg",
+        "url": "./assets/details/gilera-naviglio-300-2027-extra-10.webp"
+      },
+      {
+        "label": "Asiento y respaldo lumbar",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/07/01_16-768x512.jpg",
+        "url": "./assets/details/gilera-naviglio-300-2027-extra-11.webp"
+      },
+      {
+        "label": "Pantalla digital",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/07/01_55-768x512.jpg",
+        "url": "./assets/details/gilera-naviglio-300-2027-extra-12.webp"
+      },
+      {
+        "label": "Ópticas traseras encendidas",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/07/01_59-768x512.jpg",
+        "url": "./assets/details/gilera-naviglio-300-2027-extra-13.webp"
       }
     ],
     "pdfSource": "https://gilera.com.ar/wp-content/uploads/2026/07/GLR_BROCHURE_NAVIGLIO.pdf"
@@ -775,6 +795,16 @@ const detalles = {
         "url": "./assets/details/gilera-smash-full-2026-3.webp",
         "label": "Gráficas laterales",
         "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMASH_FULL_DETALLES_7.jpg"
+      },
+      {
+        "label": "Faro trasero LED",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMASH_FULL_DETALLES_3.jpg",
+        "url": "./assets/details/gilera-smash-full-2026-extra-1.webp"
+      },
+      {
+        "label": "Freno trasero a disco",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMASH_FULL_DETALLES_9.jpg",
+        "url": "./assets/details/gilera-smash-full-2026-extra-2.webp"
       }
     ]
   },
@@ -1879,6 +1909,21 @@ const detalles = {
         "url": "./assets/details/gilera-smx-250-adventure-2026-3.webp",
         "label": "Cubrepuños",
         "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMX250_ADV_DETALLES_9.jpg"
+      },
+      {
+        "label": "Óptica delantera encendida",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMX250_ADV_DETALLES_3.jpg",
+        "url": "./assets/details/gilera-smx-250-adventure-2026-extra-3.webp"
+      },
+      {
+        "label": "Motor y defensa",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMX250_ADV_DETALLES_6.jpg",
+        "url": "./assets/details/gilera-smx-250-adventure-2026-extra-4.webp"
+      },
+      {
+        "label": "Horquilla invertida y rueda dorada",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2024/12/GILERA_SMX250_ADV_DETALLES_7.jpg",
+        "url": "./assets/details/gilera-smx-250-adventure-2026-extra-5.webp"
       }
     ]
   },
@@ -2421,6 +2466,26 @@ const detalles = {
         "url": "./assets/details/gilera-ac4-250-fi-2027-3.webp",
         "label": "Motor",
         "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/09/GILERA_AC4_DETALLES_07.jpg"
+      },
+      {
+        "label": "Panel lateral AC4 EFI",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/09/GILERA_AC4_DETALLES_02.jpg",
+        "url": "./assets/details/gilera-ac4-250-fi-2027-extra-6.webp"
+      },
+      {
+        "label": "Faro trasero",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/09/GILERA_AC4_DETALLES_03.jpg",
+        "url": "./assets/details/gilera-ac4-250-fi-2027-extra-7.webp"
+      },
+      {
+        "label": "Disco y rueda delanteros",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/09/GILERA_AC4_DETALLES_05.jpg",
+        "url": "./assets/details/gilera-ac4-250-fi-2027-extra-8.webp"
+      },
+      {
+        "label": "Tanque y asiento",
+        "sourcePhoto": "https://gilera.com.ar/wp-content/uploads/2026/09/GILERA_AC4_DETALLES_06.jpg",
+        "url": "./assets/details/gilera-ac4-250-fi-2027-extra-9.webp"
       }
     ]
   },
@@ -2583,10 +2648,10 @@ const detalles = {
     "brand": "Kymco",
     "name": "MiCare 125",
     "year": 2026,
-    "summary": "Scooter urbano de transmisión automática y ruedas de 14 pulgadas, con iluminación LED y tablero digital.",
+    "summary": "Scooter urbano de transmisión automática y ruedas de 14 pulgadas, con iluminación LED, tablero digital y freno trasero a tambor.",
     "category": "Scooter",
     "source": "https://kymcoargentina.com.ar/scooters/micare-125/",
-    "sourceNote": "La ficha corresponde a la versión CBS vigente; no se especifica el tipo de freno trasero hasta confirmar la unidad.",
+    "sourceNote": "Las unidades disponibles en Área Motos cuentan con freno trasero de tambor, a diferencia de la versión CBS con doble disco de la ficha oficial.",
     "key": [
       [
         "Cilindrada",
@@ -2658,6 +2723,14 @@ const detalles = {
         [
           "Medida de ruedas",
           "14 pulgadas"
+        ],
+        [
+          "Freno delantero",
+          "Disco"
+        ],
+        [
+          "Freno trasero",
+          "Tambor"
         ]
       ],
       "Equipamiento": [
@@ -2696,11 +2769,11 @@ const detalles = {
       },
       {
         "url": "./assets/details/kymco-micare-125-2026-3.webp",
-        "label": "Rueda",
+        "label": "Freno delantero a disco",
         "sourcePhoto": "https://kymcoargentina.com.ar/wp-content/uploads/2025/10/Rueda-1024x907.jpg"
       }
     ],
-    "pdfSource": "https://kymcoargentina.com.ar/wp-content/uploads/2026/01/FT_Micare125-cbs-1.pdf"
+    "sourceLabel": "Referencia general del fabricante (versión CBS)"
   },
   "kymco-agility-125-2026": {
     "brand": "Kymco",
@@ -2960,7 +3033,7 @@ const detalles = {
     "summary": "Moto urbana de 110 cc y transmisión semiautomática, con llantas de aleación, freno delantero de disco y baúl bajo asiento.",
     "category": "Cub",
     "source": "https://mondial.com.ar/modelos/ld-110-max-ad/",
-    "sourceNote": "Ficha técnica oficial específica LD110 AD 2026. Las fotos de piezas provienen del mismo folleto.",
+    "sourceNote": "Las unidades disponibles en Área Motos no cuentan con puerto USB, a diferencia de la ficha vigente del fabricante.",
     "key": [
       [
         "Cilindrada",
@@ -3049,7 +3122,7 @@ const detalles = {
       "Equipamiento": [
         [
           "Puerto USB",
-          "Tipos A y C"
+          "No"
         ],
         [
           "Almacenamiento",
@@ -3072,14 +3145,9 @@ const detalles = {
         "url": "./assets/details/mondial-ld-110-max-ad-2026-3.webp",
         "label": "Gráficas",
         "sourcePhoto": "https://mondial.com.ar/modelos/ld-110-max-ad/"
-      },
-      {
-        "url": "./assets/details/mondial-ld-110-max-ad-2026-4.webp",
-        "label": "Puerto USB",
-        "sourcePhoto": "https://mondial.com.ar/modelos/ld-110-max-ad/"
       }
     ],
-    "pdfSource": "https://mondial.com.ar/wp-content/uploads/2026/01/Ficha-Tecnica-Mondial-LD110-Max-AD-2026.pdf"
+    "sourceLabel": "Referencia general del fabricante"
   },
   "mondial-new-rd-150-rt-2026": {
     "brand": "Mondial",

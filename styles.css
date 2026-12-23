@@ -45,3 +45,13 @@
 
 /* Acceso a la ficha de cada modelo. */
 .moto-photo-link{display:block;overflow:hidden}.moto-photo-link img{transition:transform .2s ease}.moto-photo-link:hover img{transform:scale(1.03)}.moto-title-link{text-decoration:none}.moto-title-link:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.18em}.moto-actions{display:grid;width:100%;gap:7px;margin-top:auto}.moto-actions .btn{margin:0;min-width:0}.moto-actions .moto-details-btn{background:#bd2529;color:#fff}.moto-actions .moto-details-btn:hover{background:#a31f24}.moto-actions .outline{color:var(--text)}@media(prefers-reduced-motion:reduce){.moto-photo-link img{transition:none}}
+
+/* Cada foto y su título abren la ficha exacta de la moto visible. */
+.hero-photo-link{position:absolute;inset:0;display:block;cursor:pointer;border-radius:12px;overflow:hidden}
+.hero-photo-link:focus-visible{outline-offset:-4px}
+.hero-photo-link img{transition:filter .2s ease}
+.hero-photo-link:hover img{filter:brightness(1.08)}
+#hero-model{display:block;text-decoration:none;cursor:pointer}
+#hero-model:hover{color:var(--accent)}
+.hero-detail-hint{display:block;color:var(--accent);font-size:.76rem;font-weight:750;letter-spacing:0;margin-top:4px}
+@media(max-width:500px){#hero-model{display:block;min-height:0}.hero-detail-hint{font-size:.73rem}}
