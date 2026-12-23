@@ -10,7 +10,7 @@ const catalogo = [
  ["Gilera","Smash Full 2026","smash-2026.webp",true],
  ["Gilera","Smash R Full 2027","smash-r-full.webp",true],
  ["Gilera","Smash R Tuning 2026","tuning.webp",true],
- ["Gilera","Smash X 125 2027","smash-x125-gray.png",false],
+ ["Gilera","Smash X 125 2027","smash-x125-original.webp",false],
  ["Gilera","Sahel 150 2027","sahel-150.webp",true],
  ["Gilera","SMX 200 Adventure 2027","smx-200-adventure.webp",false],
  ["Gilera","SMX 250 Adventure 2026","smx-250-adventure.webp",true],
